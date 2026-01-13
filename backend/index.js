@@ -53,8 +53,10 @@ app.post("/products", async (req, res) => {
   res.json(data);
 });
 
-const PORT = 4000;
-app.listen(PORT, () => {
+const PORT = process.env.PORT || 4000;
+
+app.listen(PORT, "0.0.0.0", () => {
   console.log("Inventory backend is RUNNING");
-  console.log(`Listening on http://localhost:${PORT}`);
+  console.log(`Listening on port ${PORT}`);
 });
+
